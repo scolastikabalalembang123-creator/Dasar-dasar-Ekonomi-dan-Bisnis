@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi Pembelajaran — Mengenal Dasar-Dasar Ekonomi dan Bisnis</title>
+
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Konfigurasi Tailwind CSS kustom untuk tipografi dan palet warna profesional -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              950: '#071126',
+              900: '#0f1e3d',
+              800: '#162d59',
+              700: '#1e3e7a',
+              600: '#2552a3',
+              100: '#e6eefc',
+              50: '#f4f8fe',
+            },
+            accent: {
+              600: '#0d9488',
+              500: '#10b981',
+              400: '#34d399',
+              50: '#ecfdf5',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(15, 30, 61, 0.08)',
+            'card': '0 4px 20px -2px rgba(15, 30, 61, 0.05), 0 1px 4px -1px rgba(15, 30, 61, 0.03)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Styling kustom untuk slider range interaktif agar konsisten dan mulus */
+    input[type="range"].econ-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].econ-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0f1e3d;
+      border: 3px solid #10b981;
+      box-shadow: 0 2px 6px rgba(15, 30, 61, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].econ-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #0d9488;
+    }
+
+    input[type="range"].econ-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0f1e3d;
+      border: 3px solid #10b981;
+      box-shadow: 0 2px 6px rgba(15, 30, 61, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    /* Animasi halus untuk munculnya konten */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.4s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-accent-500 selection:text-white">
+
+  <!-- =========================================================
+       1. HEADER & NAVIGASI UTAMA PORTAL "MATERI PEMBELAJARAN"
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-4">
+
+        <!-- Identitas & Nama Portal -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-900 flex items-center justify-center text-white shadow-md group-hover:bg-accent-600 transition-colors duration-200">
+            <!-- Ikon SVG Logo Editorial Ekonomi & Bisnis -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18" />
+              <path d="M7 15l4-4 3 3 6-6" />
+              <circle cx="20" cy="8" r="2" fill="#34d399" stroke="none" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-brand-900 leading-none">
+              Materi Pembelajaran
+            </span>
+            <span class="block text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">
+              Ekonomi &amp; Bisnis Terapan
+            </span>
+          </div>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi Utama">
+          <a href="#beranda" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition">
+            Beranda
+          </a>
+          <a href="#modul" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition">
+            Modul Materi
+          </a>
+          <a href="#simulasi" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition">
+            Simulasi Interaktif
+          </a>
+          <a href="#kuis" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition">
+            Kuis Evaluasi
+          </a>
+          <a href="#glosarium" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition">
+            Glosarium
+          </a>
+        </nav>
+
+        <!-- Indikator Progres Belajar (Modul Selesai & Skor Kuis) + Tombol Menu Mobile -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 bg-brand-50 border border-brand-100 px-3 py-1.5 rounded-xl">
+            <div class="flex flex-col">
+              <span class="text-[10px] uppercase tracking-wider font-bold text-slate-500 leading-none">Modul</span>
+              <span id="header-module-progress" class="text-xs sm:text-sm font-display font-bold text-brand-900 mt-0.5">
+                0/4 Selesai
+              </span>
+            </div>
+            <div class="h-6 w-px bg-brand-100"></div>
+            <div class="flex flex-col">
+              <span class="text-[10px] uppercase tracking-wider font-bold text-slate-500 leading-none">Skor Kuis</span>
+              <span id="header-quiz-score" class="text-xs sm:text-sm font-display font-bold text-accent-600 mt-0.5">
+                Belum Diuji
+              </span>
+            </div>
+          </div>
+
+          <!-- Tombol Hamburger Mobile -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-accent-500"
+            aria-label="Buka atau tutup menu navigasi"
+            aria-expanded="false"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1 shadow-lg">
+      <a href="#beranda" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-900">
+        Beranda
+      </a>
+      <a href="#modul" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-900">
+        Modul Materi
+      </a>
+      <a href="#simulasi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-900">
+        Simulasi Interaktif
+      </a>
+      <a href="#kuis" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-900">
+        Kuis Evaluasi
+      </a>
+      <a href="#glosarium" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-900">
+        Glosarium
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION — MENGENAL DASAR-DASAR EKONOMI & BISNIS
+       ========================================================= -->
+  <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24">
+    <!-- Dekorasi Cahaya Latar Belakang -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-accent-500/10 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-600/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Kolom Kiri: Konten Editorial & CTA -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-accent-400 text-xs sm:text-sm font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-accent-400 animate-pulse"></span>
+            Portal Edukasi Terstruktur • Materi Pembelajaran
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] leading-[1.15] tracking-tight text-white">
+            Mengenal Dasar-Dasar <span class="text-accent-400">Ekonomi dan Bisnis</span> Secara Praktis
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Pahami cara sumber daya dialokasikan, bagaimana pasar membentuk harga, serta bagaimana bisnis menciptakan nilai tambah, mengelola arus kas, dan mencapai titik impas melalui 4 modul terpadu, simulasi real-time, dan kuis interaktif.
+          </p>
+
+          <!-- Tombol Call-to-Action Utama -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a
+              href="#modul"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent-500 hover:bg-accent-400 text-brand-950 font-display font-bold text-sm sm:text-base shadow-lg shadow-accent-500/20 transition-all duration-200"
+            >
+              <span>Mulai Belajar</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+
+            <a
+              href="#simulasi"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm sm:text-base backdrop-blur-sm transition-all duration-200"
+            >
+              <svg class="w-4 h-4 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              <span>Coba Simulasi Pasar</span>
+            </a>
+          </div>
+
+          <!-- Ringkasan Nilai Belajar Cepat -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-white/10 max-w-xl mx-auto lg:mx-0 text-left">
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-white">4 Modul</div>
+              <div class="text-xs sm:text-sm text-slate-300">Konsep &amp; Studi Kasus</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-accent-400">2 Simulasi</div>
+              <div class="text-xs sm:text-sm text-slate-300">Pasar &amp; Titik Impas</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-white">6 Soal</div>
+              <div class="text-xs sm:text-sm text-slate-300">Evaluasi &amp; Pembahasan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Ilustrasi Editorial SVG Ekonomi & Bisnis -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/5 border border-white/15 rounded-2xl p-3 sm:p-4 backdrop-blur-md shadow-2xl">
+            <svg viewBox="0 0 520 400" class="w-full h-auto rounded-xl" role="img" aria-label="Ilustrasi infografis ekosistem ekonomi dan bisnis modern">
+              <!-- Latar Kartu Dashboard -->
+              <rect x="0" y="0" width="520" height="400" rx="16" fill="#0d1b38" />
+              <rect x="16" y="16" width="488" height="368" rx="12" fill="#13264d" stroke="#23417a" stroke-width="1.5" />
+
+              <!-- Header Bar Ilustrasi -->
+              <circle cx="38" cy="38" r="5" fill="#f87171" />
+              <circle cx="54" cy="38" r="5" fill="#fbbf24" />
+              <circle cx="70" cy="38" r="5" fill="#34d399" />
+              <rect x="96" y="32" width="160" height="12" rx="6" fill="#23417a" />
+              <rect x="396" y="30" width="88" height="16" rx="8" fill="#0d9488" fill-opacity="0.25" />
+              <text x="440" y="41" text-anchor="middle" fill="#34d399" font-size="9.5" font-family="Inter, sans-serif" font-weight="700">EKONOMI &amp; BISNIS</text>
+
+              <!-- Panel Kiri Atas: Grafik Pertumbuhan Nilai Tambah -->
+              <rect x="32" y="62" width="286" height="176" rx="12" fill="#0b1730" stroke="#1e3a6e" stroke-width="1" />
+              <text x="48" y="85" fill="#cbd5e1" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">Pertumbuhan Nilai &amp; Permintaan</text>
+              <text x="48" y="101" fill="#34d399" font-size="16" font-family="Plus Jakarta Sans, sans-serif" font-weight="800">+28,4% <tspan fill="#94a3b8" font-size="10" font-weight="500">Efisiensi Alokasi</tspan></text>
+
+              <!-- Garis Grid Horizontal -->
+              <line x1="48" y1="122" x2="300" y2="122" stroke="#1e293b" stroke-dasharray="3 3" />
+              <line x1="48" y1="154" x2="300" y2="154" stroke="#1e293b" stroke-dasharray="3 3" />
+              <line x1="48" y1="186" x2="300" y2="186" stroke="#1e293b" stroke-dasharray="3 3" />
+              <line x1="48" y1="216" x2="300" y2="216" stroke="#334155" />
+
+              <!-- Area Gradient & Kurva Naik -->
+              <defs>
+                <linearGradient id="heroCurveGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path d="M 52 198 L 102 182 L 152 188 L 202 152 L 252 136 L 296 114 L 296 216 L 52 216 Z" fill="url(#heroCurveGrad)" />
+              <polyline points="52,198 102,182 152,188 202,152 252,136 296,114" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="296" cy="114" r="5" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+
+              <!-- Panel Kanan Atas: Siklus Keputusan -->
+              <rect x="332" y="62" width="156" height="176" rx="12" fill="#0b1730" stroke="#1e3a6e" stroke-width="1" />
+              <text x="348" y="85" fill="#cbd5e1" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">Pilar Utama</text>
+
+              <rect x="346" y="98" width="128" height="34" rx="8" fill="#162d59" />
+              <circle cx="362" cy="115" r="6" fill="#34d399" />
+              <text x="375" y="118" fill="#f8fafc" font-size="10" font-family="Inter, sans-serif" font-weight="600">Biaya Peluang</text>
+
+              <rect x="346" y="140" width="128" height="34" rx="8" fill="#162d59" />
+              <circle cx="362" cy="157" r="6" fill="#38bdf8" />
+              <text x="375" y="160" fill="#f8fafc" font-size="10" font-family="Inter, sans-serif" font-weight="600">Keseimbangan</text>
+
+              <rect x="346" y="182" width="128" height="34" rx="8" fill="#162d59" />
+              <circle cx="362" cy="199" r="6" fill="#fbbf24" />
+              <text x="375" y="202" fill="#f8fafc" font-size="10" font-family="Inter, sans-serif" font-weight="600">Arus Kas &amp; BEP</text>
+
+              <!-- Panel Bawah: Komposisi Bisnis & Operasional -->
+              <rect x="32" y="252" width="456" height="114" rx="12" fill="#0b1730" stroke="#1e3a6e" stroke-width="1" />
+              <text x="48" y="275" fill="#cbd5e1" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">Alokasi Sumber Daya Usaha (Contoh Real-Time)</text>
+
+              <!-- Bar 1 -->
+              <text x="48" y="298" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Nilai Tambah Produk</text>
+              <text x="472" y="298" text-anchor="end" fill="#34d399" font-size="10" font-family="Inter, sans-serif" font-weight="700">76%</text>
+              <rect x="48" y="304" width="424" height="8" rx="4" fill="#1e293b" />
+              <rect x="48" y="304" width="322" height="8" rx="4" fill="#10b981" />
+
+              <!-- Bar 2 -->
+              <text x="48" y="330" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Biaya Operasional &amp; Variabel</text>
+              <text x="472" y="330" text-anchor="end" fill="#38bdf8" font-size="10" font-family="Inter, sans-serif" font-weight="700">52%</text>
+              <rect x="48" y="336" width="424" height="8" rx="4" fill="#1e293b" />
+              <rect x="48" y="336" width="220" height="8" rx="4" fill="#38bdf8" />
+            </svg>
+            <div class="mt-2.5 px-2 flex items-center justify-between text-xs text-slate-300">
+              <span>Ilustrasi Kerangka Ekonomi &amp; Bisnis</span>
+              <span class="text-accent-400 font-semibold">Interaktif &amp; Terukur</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. MODUL MATERI PEMBELAJARAN (4 MODUL INTI + SVG ILUSTRASI)
+       ========================================================= -->
+  <section id="modul" class="py-16 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header Bagian -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent-600 bg-accent-50 border border-accent-500/20 px-3 py-1 rounded-full mb-3">
+          Kurikulum Inti
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-900 tracking-tight">
+          Modul Materi Pembelajaran
+        </h2>
+        <p class="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed">
+          Pelajari fondasi ekonomi mikro, mekanisme pasar, penciptaan nilai bisnis, serta pengelolaan keuangan secara bertahap. Tandai setiap modul setelah selesai dibaca untuk memantau progres Anda.
+        </p>
+      </div>
+
+      <!-- Ringkasan Kemajuan Modul -->
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-card min-w-[240px]">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+          <span>Kemajuan Membaca Modul</span>
+          <span id="module-percent-text" class="text-brand-900 font-bold">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="module-progress-bar" class="h-full bg-gradient-to-r from-brand-800 to-accent-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <p id="module-status-caption" class="text-xs text-slate-500 mt-2">
+          0 dari 4 modul telah diselesaikan
+        </p>
+      </div>
+    </div>
+
+    <!-- Grid 4 Modul Pembelajaran -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
+
+      <!-- MODUL 1: KELANGKAAN, PILIHAN & BIAYA PELUANG -->
+      <article id="module-card-1" class="bg-white rounded-2xl border border-slate-200/90 shadow-card hover:shadow-soft transition-all duration-200 overflow-hidden flex flex-col justify-between">
+        <div>
+          <!-- Ilustrasi SVG Khusus Modul 1 -->
+          <div class="bg-brand-50/70 border-b border-slate-100 p-4">
+            <svg viewBox="0 0 440 175" class="w-full h-40 sm:h-44 object-contain rounded-xl bg-white border border-slate-100" role="img" aria-label="Ilustrasi kelangkaan sumber daya, pilihan, dan biaya peluang">
+              <rect width="440" height="175" fill="#f8fafc" />
+              <!-- Kiri: Kebutuhan Tak Terbatas vs Sumber Daya Terbatas -->
+              <rect x="20" y="22" width="180" height="130" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="34" y="44" fill="#0f1e3d" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">Kelangkaan (Scarcity)</text>
+              <text x="34" y="64" fill="#64748b" font-size="9.5" font-family="Inter, sans-serif">Kebutuhan &gt; Sumber Daya</text>
+              <!-- Bar Sumber Daya -->
+              <rect x="34" y="78" width="150" height="10" rx="5" fill="#e2e8f0" />
+              <rect x="34" y="78" width="68" height="10" rx="5" fill="#0f1e3d" />
+              <text x="34" y="102" fill="#0f1e3d" font-size="9.5" font-family="Inter, sans-serif" font-weight="600">Modal &amp; Waktu Terbatas</text>
+              <rect x="34" y="112" width="150" height="24" rx="6" fill="#ecfdf5" stroke="#a7f3d0" />
+              <text x="109" y="128" text-anchor="middle" fill="#047857" font-size="10" font-family="Inter, sans-serif" font-weight="700">Perlu Prioritas Pilihan</text>
+
+              <!-- Panah Penghubung -->
+              <path d="M 210 87 L 232 87" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" />
+              <polygon points="232,82 241,87 232,92" fill="#0d9488" />
+
+              <!-- Kanan: Pilihan & Biaya Peluang -->
+              <rect x="248" y="22" width="172" height="130" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="262" y="44" fill="#0f1e3d" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">Biaya Peluang</text>
+              <rect x="262" y="56" width="144" height="36" rx="8" fill="#0f1e3d" />
+              <text x="272" y="71" fill="#34d399" font-size="9" font-family="Inter, sans-serif" font-weight="700">OPSI DIPILIH</text>
+              <text x="272" y="84" fill="#ffffff" font-size="10" font-family="Inter, sans-serif" font-weight="600">Produksi Kopi Spesialti</text>
+
+              <rect x="262" y="100" width="144" height="38" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
+              <text x="272" y="115" fill="#64748b" font-size="9" font-family="Inter, sans-serif" font-weight="700">OPSI TERKORBANKAN</text>
+              <text x="272" y="128" fill="#334155" font-size="9.5" font-family="Inter, sans-serif">Sewa Ruang Kios (Rp4 jt/bln)</text>
+            </svg>
+          </div>
+
+          <!-- Isi Modul 1 -->
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md">
+                Modul 01
+              </span>
+              <span id="module-badge-1" class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
+                Belum Selesai
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-brand-900 leading-snug">
+              Kelangkaan, Pilihan &amp; Biaya Peluang (Opportunity Cost)
+            </h3>
+
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Masalah dasar ekonomi muncul karena kebutuhan manusia yang cenderung tidak terbatas berhadapan dengan sumber daya (modal, waktu, tenaga kerja, bahan baku) yang terbatas. Akibatnya, individu dan pelaku usaha harus membuat pilihan rasional.
+            </p>
+
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold mt-0.5">•</span>
+                <span><strong>Kelangkaan (Scarcity):</strong> Kondisi ketika ketersediaan sumber daya lebih kecil daripada keinginan penggunaannya.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold mt-0.5">•</span>
+                <span><strong>Biaya Peluang (Opportunity Cost):</strong> Nilai manfaat terbaik yang dikorbankan karena memilih satu alternatif dibanding alternatif lain.</span>
+              </li>
+            </ul>
+
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700">
+              <span class="font-bold text-amber-900 block mb-0.5">Contoh Kasus Nyata:</span>
+              Seorang wirausaha memiliki modal Rp50 juta. Jika memilih membeli mesin pengemas otomatis untuk meningkatkan kapasitas produksi, maka biaya peluangnya adalah potensi bunga deposito atau peluncuran kampanye iklan digital yang batal dijalankan pada periode tersebut.
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-2">
+          <button
+            type="button"
+            data-module-id="1"
+            onclick="toggleModuleComplete(1)"
+            class="module-toggle-btn w-full py-2.5 px-4 rounded-xl font-semibold text-sm border transition-all duration-200 flex items-center justify-center gap-2 bg-brand-900 text-white border-brand-900 hover:bg-brand-800"
+          >
+            <span>Tandai Selesai Dibaca</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- MODUL 2: PERMINTAAN, PENAWARAN & KESEIMBANGAN PASAR -->
+      <article id="module-card-2" class="bg-white rounded-2xl border border-slate-200/90 shadow-card hover:shadow-soft transition-all duration-200 overflow-hidden flex flex-col justify-between">
+        <div>
+          <!-- Ilustrasi SVG Khusus Modul 2 -->
+          <div class="bg-brand-50/70 border-b border-slate-100 p-4">
+            <svg viewBox="0 0 440 175" class="w-full h-40 sm:h-44 object-contain rounded-xl bg-white border border-slate-100" role="img" aria-label="Ilustrasi kurva permintaan, penawaran, dan titik keseimbangan pasar">
+              <rect width="440" height="175" fill="#f8fafc" />
+              <!-- Sumbu Y & X -->
+              <line x1="70" y1="24" x2="70" y2="148" stroke="#334155" stroke-width="2" />
+              <line x1="70" y1="148" x2="275" y2="148" stroke="#334155" stroke-width="2" />
+              <text x="58" y="34" text-anchor="end" fill="#334155" font-size="10" font-weight="700">Harga (P)</text>
+              <text x="275" y="163" text-anchor="end" fill="#334155" font-size="10" font-weight="700">Kuantitas (Q)</text>
+
+              <!-- Kurva Permintaan (Turun dari kiri atas ke kanan bawah) -->
+              <line x1="92" y1="36" x2="248" y2="136" stroke="#2552a3" stroke-width="3" />
+              <text x="252" y="140" fill="#2552a3" font-size="10.5" font-weight="800">Demand (D)</text>
+
+              <!-- Kurva Penawaran (Naik dari kiri bawah ke kanan atas) -->
+              <line x1="92" y1="136" x2="248" y2="36" stroke="#0d9488" stroke-width="3" />
+              <text x="252" y="39" fill="#0d9488" font-size="10.5" font-weight="800">Supply (S)</text>
+
+              <!-- Garis Putus Titik Keseimbangan E -->
+              <line x1="70" y1="86" x2="170" y2="86" stroke="#64748b" stroke-dasharray="4 3" />
+              <line x1="170" y1="86" x2="170" y2="148" stroke="#64748b" stroke-dasharray="4 3" />
+              <circle cx="170" cy="86" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+              <text x="180" y="82" fill="#0f1e3d" font-size="10.5" font-weight="800">Ekuilibrium (E)</text>
+
+              <!-- Kotak Penjelasan Samping -->
+              <rect x="292" y="28" width="130" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="304" y="48" fill="#0f1e3d" font-size="10.5" font-weight="700">Dinamika Pasar</text>
+              <text x="304" y="68" fill="#2552a3" font-size="9.5" font-weight="600">• Harga turun →</text>
+              <text x="312" y="81" fill="#475569" font-size="9">Permintaan naik</text>
+              <text x="304" y="100" fill="#0d9488" font-size="9.5" font-weight="600">• Harga naik →</text>
+              <text x="312" y="113" fill="#475569" font-size="9">Penawaran naik</text>
+              <text x="304" y="132" fill="#b45309" font-size="9" font-weight="700">Titik E = Harga Wajar</text>
+            </svg>
+          </div>
+
+          <!-- Isi Modul 2 -->
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md">
+                Modul 02
+              </span>
+              <span id="module-badge-2" class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
+                Belum Selesai
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-brand-900 leading-snug">
+              Permintaan, Penawaran &amp; Keseimbangan Pasar
+            </h3>
+
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Dalam mekanisme pasar bebas, harga terbentuk dari interaksi antara pembeli (permintaan) dan penjual (penawaran). Keseimbangan pasar tercapai ketika jumlah barang yang ingin dibeli sama dengan jumlah barang yang ditawarkan pada tingkat harga tertentu.
+            </p>
+
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold mt-0.5">•</span>
+                <span><strong>Hukum Permintaan:</strong> Saat harga barang turun (ceteris paribus), jumlah yang diminta cenderung meningkat.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold mt-0.5">•</span>
+                <span><strong>Hukum Penawaran:</strong> Saat harga barang naik, produsen terdorong menawarkan jumlah barang yang lebih banyak.</span>
+              </li>
+            </ul>
+
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700">
+              <span class="font-bold text-amber-900 block mb-0.5">Contoh Kasus Nyata:</span>
+              Menjelang musim panen raya cabai, pasokan melimpah sehingga kurva penawaran bergeser ke kanan dan harga pasar cenderung turun. Sebaliknya, saat cuaca buruk memicu gagal panen, harga naik karena pasokan menyusut.
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-2">
+          <button
+            type="button"
+            data-module-id="2"
+            onclick="toggleModuleComplete(2)"
+            class="module-toggle-btn w-full py-2.5 px-4 rounded-xl font-semibold text-sm border transition-all duration-200 flex items-center justify-center gap-2 bg-brand-900 text-white border-brand-900 hover:bg-brand-800"
+          >
+            <span>Tandai Selesai Dibaca</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- MODUL 3: MODEL BISNIS, NILAI TAMBAH & MANAJEMEN OPERASIONAL -->
+      <article id="module-card-3" class="bg-white rounded-2xl border border-slate-200/90 shadow-card hover:shadow-soft transition-all duration-200 overflow-hidden flex flex-col justify-between">
+        <div>
+          <!-- Ilustrasi SVG Khusus Modul 3 -->
+          <div class="bg-brand-50/70 border-b border-slate-100 p-4">
+            <svg viewBox="0 0 440 175" class="w-full h-40 sm:h-44 object-contain rounded-xl bg-white border border-slate-100" role="img" aria-label="Ilustrasi rantai penciptaan nilai tambah dari input menjadi produk bernilai tinggi">
+              <rect width="440" height="175" fill="#f8fafc" />
+              <!-- Blok 1: Input -->
+              <rect x="20" y="38" width="112" height="98" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="76" y="60" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700">1. INPUT DASAR</text>
+              <text x="76" y="82" text-anchor="middle" fill="#0f1e3d" font-size="11" font-weight="800">Biji Kakao</text>
+              <text x="76" y="100" text-anchor="middle" fill="#475569" font-size="9.5">Harga Rp25.000</text>
+              <rect x="38" y="112" width="76" height="14" rx="7" fill="#f1f5f9" />
+              <text x="76" y="122" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="600">Bahan Mentah</text>
+
+              <!-- Panah 1 -->
+              <path d="M 138 87 L 156 87" stroke="#0f1e3d" stroke-width="2" />
+              <polygon points="156,83 164,87 156,91" fill="#0f1e3d" />
+
+              <!-- Blok 2: Proses & Nilai Tambah -->
+              <rect x="170" y="28" width="124" height="118" rx="10" fill="#0f1e3d" />
+              <text x="232" y="50" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700">2. PROSES &amp; NILAI</text>
+              <text x="232" y="72" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Roasting &amp; Branding</text>
+              <text x="232" y="92" text-anchor="middle" fill="#cbd5e1" font-size="9">Standar Kualitas</text>
+              <text x="232" y="106" text-anchor="middle" fill="#cbd5e1" font-size="9">Kemasan Ramah Lingkungan</text>
+              <rect x="184" y="118" width="96" height="16" rx="8" fill="#10b981" fill-opacity="0.2" />
+              <text x="232" y="129" text-anchor="middle" fill="#34d399" font-size="8.5" font-weight="700">VALUE ADDED</text>
+
+              <!-- Panah 2 -->
+              <path d="M 300 87 L 318 87" stroke="#0d9488" stroke-width="2" />
+              <polygon points="318,83 326,87 318,91" fill="#0d9488" />
+
+              <!-- Blok 3: Output Bernilai -->
+              <rect x="332" y="38" width="90" height="98" rx="10" fill="#ecfdf5" stroke="#34d399" />
+              <text x="377" y="60" text-anchor="middle" fill="#047857" font-size="9" font-weight="800">3. OUTPUT</text>
+              <text x="377" y="82" text-anchor="middle" fill="#064e3b" font-size="10.5" font-weight="800">Cokelat Artisanal</text>
+              <text x="377" y="100" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="700">Nilai Rp85.000</text>
+              <text x="377" y="120" text-anchor="middle" fill="#059669" font-size="8.5" font-weight="600">Kepuasan Pelanggan</text>
+            </svg>
+          </div>
+
+          <!-- Isi Modul 3 -->
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md">
+                Modul 03
+              </span>
+              <span id="module-badge-3" class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
+                Belum Selesai
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-brand-900 leading-snug">
+              Model Bisnis, Nilai Tambah &amp; Manajemen Operasional
+            </h3>
+
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Bisnis yang berkelanjutan tidak sekadar menjual barang, melainkan merancang model bisnis yang jelas: bagaimana proposisi nilai (value proposition) disampaikan ke segmen pelanggan dan bagaimana pendapatan dihasilkan secara konsisten.
+            </p>
+
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold mt-0.5">•</span>
+                <span><strong>Nilai Tambah (Value Added):</strong> Peningkatan kegunaan, kualitas, atau kepraktisan produk melalui proses produksi dan layanan.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold mt-0.5">•</span>
+                <span><strong>Manajemen Operasional:</strong> Pengelolaan proses produksi, rantai pasok, dan pengendalian mutu agar efisien dan tepat waktu.</span>
+              </li>
+            </ul>
+
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700">
+              <span class="font-bold text-amber-900 block mb-0.5">Contoh Kasus Nyata:</span>
+              Kedai kopi lokal yang menyeduh biji kopi nusantara dengan standar konsisten, menyediakan ruang kerja nyaman, serta sistem pemesanan cepat menciptakan nilai tambah jauh di atas harga bahan baku mentahnya.
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-2">
+          <button
+            type="button"
+            data-module-id="3"
+            onclick="toggleModuleComplete(3)"
+            class="module-toggle-btn w-full py-2.5 px-4 rounded-xl font-semibold text-sm border transition-all duration-200 flex items-center justify-center gap-2 bg-brand-900 text-white border-brand-900 hover:bg-brand-800"
+          >
+            <span>Tandai Selesai Dibaca</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- MODUL 4: KEUANGAN BISNIS, ARUS KAS & PERTUMBUHAN EKONOMI MAKRO -->
+      <article id="module-card-4" class="bg-white rounded-2xl border border-slate-200/90 shadow-card hover:shadow-soft transition-all duration-200 overflow-hidden flex flex-col justify-between">
+        <div>
+          <!-- Ilustrasi SVG Khusus Modul 4 -->
+          <div class="bg-brand-50/70 border-b border-slate-100 p-4">
+            <svg viewBox="0 0 440 175" class="w-full h-40 sm:h-44 object-contain rounded-xl bg-white border border-slate-100" role="img" aria-label="Ilustrasi arus kas bisnis, titik impas, dan indikator makroekonomi">
+              <rect width="440" height="175" fill="#f8fafc" />
+              <!-- Kiri: Arus Kas & Laba Rugi -->
+              <rect x="20" y="24" width="192" height="127" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="34" y="45" fill="#0f1e3d" font-size="11" font-weight="700">Arus Kas &amp; Laba Rugi</text>
+
+              <!-- Kas Masuk -->
+              <text x="34" y="66" fill="#047857" font-size="9.5" font-weight="700">Kas Masuk (Revenue)</text>
+              <rect x="34" y="71" width="160" height="10" rx="5" fill="#d1fae5" />
+              <rect x="34" y="71" width="132" height="10" rx="5" fill="#10b981" />
+
+              <!-- Kas Keluar -->
+              <text x="34" y="96" fill="#be123c" font-size="9.5" font-weight="700">Kas Keluar (Biaya)</text>
+              <rect x="34" y="101" width="160" height="10" rx="5" fill="#ffe4e6" />
+              <rect x="34" y="101" width="92" height="10" rx="5" fill="#f43f5e" />
+
+              <text x="34" y="132" fill="#0f1e3d" font-size="9.5" font-weight="700">Laba Bersih = Pendapatan − Biaya</text>
+
+              <!-- Kanan: Makroekonomi -->
+              <rect x="228" y="24" width="192" height="127" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="242" y="45" fill="#0f1e3d" font-size="11" font-weight="700">Lingkungan Makro</text>
+
+              <rect x="242" y="56" width="164" height="26" rx="7" fill="#eff6ff" />
+              <text x="252" y="73" fill="#1e3a8a" font-size="9.5" font-weight="700">PDB &amp; Pertumbuhan Ekonomi</text>
+
+              <rect x="242" y="88" width="164" height="26" rx="7" fill="#fefce8" />
+              <text x="252" y="105" fill="#854d0e" font-size="9.5" font-weight="700">Inflasi &amp; Daya Beli</text>
+
+              <text x="242" y="132" fill="#475569" font-size="9">Menentukan suku bunga &amp; permintaan</text>
+            </svg>
+          </div>
+
+          <!-- Isi Modul 4 -->
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md">
+                Modul 04
+              </span>
+              <span id="module-badge-4" class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
+                Belum Selesai
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-brand-900 leading-snug">
+              Keuangan Bisnis, Arus Kas &amp; Pertumbuhan Ekonomi Makro
+            </h3>
+
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Keuntungan di atas kertas tidak cukup tanpa likuiditas yang sehat. Memahami arus kas (cash flow) membantu bisnis bertahan sehari-hari, sementara pemahaman makroekonomi membantu membaca arah daya beli masyarakat secara luas.
+            </p>
+
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold mt-0.5">•</span>
+                <span><strong>Arus Kas (Cash Flow):</strong> Pergerakan uang tunai masuk dan keluar; arus kas positif menjaga kelangsungan operasional.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold mt-0.5">•</span>
+                <span><strong>Inflasi &amp; Pertumbuhan Makro:</strong> Kenaikan tingkat harga umum dan pertumbuhan output ekonomi memengaruhi biaya produksi serta minat belanja.</span>
+              </li>
+            </ul>
+
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700">
+              <span class="font-bold text-amber-900 block mb-0.5">Contoh Kasus Nyata:</span>
+              Toko yang mencatat banyak penjualan kredit tetapi piutangnya belum tertagih bisa kehabisan kas untuk membayar gaji dan pemasok. Sebaliknya, inflasi bahan baku menuntut penyesuaian harga jual atau efisiensi biaya.
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-2">
+          <button
+            type="button"
+            data-module-id="4"
+            onclick="toggleModuleComplete(4)"
+            class="module-toggle-btn w-full py-2.5 px-4 rounded-xl font-semibold text-sm border transition-all duration-200 flex items-center justify-center gap-2 bg-brand-900 text-white border-brand-900 hover:bg-brand-800"
+          >
+            <span>Tandai Selesai Dibaca</span>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SIMULASI INTERAKTIF DASAR EKONOMI & BISNIS
+       ========================================================= -->
+  <section id="simulasi" class="py-16 sm:py-20 lg:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header Simulasi -->
+      <div class="max-w-3xl mb-10">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-700 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full mb-3">
+          Laboratorium Interaktif
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-900 tracking-tight">
+          Simulasi Pasar &amp; Kalkulator Titik Impas (BEP)
+        </h2>
+        <p class="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed">
+          Geser parameter di bawah ini untuk melihat bagaimana perubahan harga jual, tingkat permintaan pasar, biaya tetap, dan biaya variabel memengaruhi keseimbangan transaksi serta laba/rugi usaha secara real-time.
+        </p>
+      </div>
+
+      <!-- Tab Pemilih Simulasi -->
+      <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Pilih jenis simulasi">
+        <button
+          id="tab-supply-demand"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          onclick="switchSimTab('supply-demand')"
+          class="px-5 py-2.5 rounded-xl font-display font-bold text-sm transition-all bg-brand-900 text-white shadow-sm"
+        >
+          1. Simulasi Permintaan &amp; Penawaran
+        </button>
+        <button
+          id="tab-bep"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          onclick="switchSimTab('bep')"
+          class="px-5 py-2.5 rounded-xl font-display font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          2. Kalkulator Titik Impas &amp; Laba Rugi
+        </button>
+      </div>
+
+      <!-- PANEL SIMULASI 1: PERMINTAAN & PENAWARAN -->
+      <div id="panel-supply-demand" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-fade-up">
+        <!-- Kontrol Slider Pasar -->
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200/90 rounded-2xl p-6 space-y-6">
+          <h3 class="font-display font-bold text-lg text-brand-900">
+            Pengaturan Variabel Pasar
+          </h3>
+
+          <!-- Slider 1: Harga Jual per Unit -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-price" class="font-semibold text-slate-700">Harga Jual per Unit (P)</label>
+              <span id="val-price" class="font-display font-bold text-brand-900 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                Rp25.000
+              </span>
+            </div>
+            <input id="slider-price" type="range" min="10000" max="50000" step="1000" value="25000" class="econ-slider" oninput="updateSupplyDemandSim()" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>Rp10.000</span>
+              <span>Rp30.000</span>
+              <span>Rp50.000</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Indeks Permintaan (Demand Shift) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-demand" class="font-semibold text-slate-700">Daya Beli / Minat Pasar (Demand)</label>
+              <span id="val-demand" class="font-display font-bold text-brand-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                100% (Normal)
+              </span>
+            </div>
+            <input id="slider-demand" type="range" min="60" max="150" step="5" value="100" class="econ-slider" oninput="updateSupplyDemandSim()" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>60% (Lesu)</span>
+              <span>100%</span>
+              <span>150% (Tinggi)</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Kapasitas Penawaran (Supply Shift) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-supply" class="font-semibold text-slate-700">Kapasitas Pasokan (Supply)</label>
+              <span id="val-supply" class="font-display font-bold text-accent-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                100% (Normal)
+              </span>
+            </div>
+            <input id="slider-supply" type="range" min="60" max="150" step="5" value="100" class="econ-slider" oninput="updateSupplyDemandSim()" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>60% (Ketat)</span>
+              <span>100%</span>
+              <span>150% (Melimpah)</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="resetSupplyDemandSim()"
+            class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition"
+          >
+            Reset ke Kondisi Keseimbangan Awal
+          </button>
+        </div>
+
+        <!-- Visualisasi Grafik SVG & Analisis Pasar Real-Time -->
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200/90 rounded-2xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-lg text-brand-900">
+                Visualisasi Interaksi Permintaan &amp; Penawaran
+              </h3>
+              <p class="text-xs text-slate-500">Perbandingan kuantitas diminta (Qd) dan ditawarkan (Qs) pada harga terpilih</p>
+            </div>
+            <span id="sd-market-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-accent-50 text-accent-600 border border-accent-500/20">
+              Mendekati Keseimbangan
+            </span>
+          </div>
+
+          <!-- Grafik SVG Dinamis -->
+          <div class="bg-white rounded-xl border border-slate-200/80 p-3 sm:p-4">
+            <svg id="sd-chart-svg" viewBox="0 0 540 240" class="w-full h-56 sm:h-64" role="img" aria-label="Grafik dinamis kurva permintaan dan penawaran">
+              <!-- Grid & Sumbu -->
+              <line x1="65" y1="24" x2="65" y2="195" stroke="#334155" stroke-width="2" />
+              <line x1="65" y1="195" x2="495" y2="195" stroke="#334155" stroke-width="2" />
+              <line x1="65" y1="140" x2="495" y2="140" stroke="#f1f5f9" />
+              <line x1="65" y1="85" x2="495" y2="85" stroke="#f1f5f9" />
+
+              <text x="55" y="32" text-anchor="end" fill="#475569" font-size="10" font-weight="700">Harga</text>
+              <text x="495" y="214" text-anchor="end" fill="#475569" font-size="10" font-weight="700">Kuantitas (Unit)</text>
+
+              <!-- Kurva Demand (Biru) -->
+              <line id="sd-demand-line" x1="95" y1="40" x2="430" y2="180" stroke="#2552a3" stroke-width="3" stroke-linecap="round" />
+              <text id="sd-demand-label" x="436" y="184" fill="#2552a3" font-size="11" font-weight="800">D</text>
+
+              <!-- Kurva Supply (Teal/Emerald) -->
+              <line id="sd-supply-line" x1="95" y1="180" x2="430" y2="40" stroke="#0d9488" stroke-width="3" stroke-linecap="round" />
+              <text id="sd-supply-label" x="436" y="44" fill="#0d9488" font-size="11" font-weight="800">S</text>
+
+              <!-- Garis Harga Terpilih -->
+              <line id="sd-price-line" x1="65" y1="110" x2="495" y2="110" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" />
+              <text id="sd-price-tag" x="72" y="104" fill="#b45309" font-size="10" font-weight="700">P terpilih</text>
+
+              <!-- Titik Qd dan Qs -->
+              <circle id="sd-dot-qd" cx="260" cy="110" r="6" fill="#2552a3" stroke="#ffffff" stroke-width="2" />
+              <circle id="sd-dot-qs" cx="260" cy="110" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
+            </svg>
+          </div>
+
+          <!-- Metrik & Analisis Singkat -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500 font-medium">Permintaan (Qd)</div>
+              <div id="sd-out-qd" class="font-display font-extrabold text-xl text-brand-700 mt-0.5">120 unit</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500 font-medium">Penawaran (Qs)</div>
+              <div id="sd-out-qs" class="font-display font-extrabold text-xl text-accent-600 mt-0.5">120 unit</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500 font-medium">Selisih (Surplus / Defisit)</div>
+              <div id="sd-out-gap" class="font-display font-extrabold text-xl text-brand-900 mt-0.5">0 unit</div>
+            </div>
+          </div>
+
+          <div id="sd-analysis-box" class="bg-brand-50 border border-brand-100 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+            Memuat analisis pasar...
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL SIMULASI 2: KALKULATOR TITIK IMPAS (BEP) & LABA RUGI -->
+      <div id="panel-bep" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-fade-up">
+        <!-- Kontrol Slider Keuangan Usaha -->
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200/90 rounded-2xl p-6 space-y-5">
+          <h3 class="font-display font-bold text-lg text-brand-900">
+            Parameter Keuangan Usaha Bulanan
+          </h3>
+
+          <!-- Biaya Tetap (Fixed Cost) -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-fc" class="font-semibold text-slate-700">Biaya Tetap (Fixed Cost)</label>
+              <span id="val-fc" class="font-display font-bold text-brand-900 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                Rp4.000.000
+              </span>
+            </div>
+            <input id="slider-fc" type="range" min="1000000" max="15000000" step="500000" value="4000000" class="econ-slider" oninput="updateBepSim()" />
+            <p class="text-[11px] text-slate-500">Contoh: sewa tempat, gaji bulanan tetap, langganan sistem.</p>
+          </div>
+
+          <!-- Biaya Variabel per Unit (Variable Cost) -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-vc" class="font-semibold text-slate-700">Biaya Variabel / Unit</label>
+              <span id="val-vc" class="font-display font-bold text-brand-900 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                Rp15.000
+              </span>
+            </div>
+            <input id="slider-vc" type="range" min="5000" max="40000" step="1000" value="15000" class="econ-slider" oninput="updateBepSim()" />
+            <p class="text-[11px] text-slate-500">Contoh: bahan baku, kemasan, komisi per unit terjual.</p>
+          </div>
+
+          <!-- Harga Jual per Unit -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-bep-price" class="font-semibold text-slate-700">Harga Jual / Unit</label>
+              <span id="val-bep-price" class="font-display font-bold text-accent-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                Rp25.000
+              </span>
+            </div>
+            <input id="slider-bep-price" type="range" min="10000" max="60000" step="1000" value="25000" class="econ-slider" oninput="updateBepSim()" />
+          </div>
+
+          <!-- Estimasi Volume Penjualan Bulanan -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-units" class="font-semibold text-slate-700">Target Penjualan / Bulan</label>
+              <span id="val-units" class="font-display font-bold text-brand-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                500 unit
+              </span>
+            </div>
+            <input id="slider-units" type="range" min="50" max="1200" step="25" value="500" class="econ-slider" oninput="updateBepSim()" />
+          </div>
+        </div>
+
+        <!-- Hasil Perhitungan BEP & Proyeksi Laba/Rugi -->
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200/90 rounded-2xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-lg text-brand-900">
+                Analisis Titik Impas (Break-Even Point) &amp; Laba Rugi
+              </h3>
+              <p class="text-xs text-slate-500">Evaluasi batas minimal penjualan untuk menutup seluruh biaya</p>
+            </div>
+            <span id="bep-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-accent-50 text-accent-600 border border-accent-500/20">
+              Untung Bersih
+            </span>
+          </div>
+
+          <!-- Kartu Metrik Utama -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500 font-medium">Titik Impas (BEP Unit)</div>
+              <div id="bep-out-units" class="font-display font-extrabold text-2xl text-brand-900 mt-1">400 unit</div>
+              <div id="bep-out-rupiah" class="text-xs text-slate-500 mt-0.5">Setara omzet Rp10.000.000</div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500 font-medium">Proyeksi Laba / Rugi Bulanan</div>
+              <div id="bep-out-profit" class="font-display font-extrabold text-2xl text-accent-600 mt-1">+Rp1.000.000</div>
+              <div id="bep-out-margin" class="text-xs text-slate-500 mt-0.5">Margin kontribusi: Rp10.000/unit</div>
+            </div>
+          </div>
+
+          <!-- Visualisasi Bar Pendapatan vs Total Biaya -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200/80 space-y-3">
+            <div class="flex justify-between text-xs font-semibold text-slate-600">
+              <span>Total Pendapatan (Omzet): <strong id="bep-bar-rev-text" class="text-brand-900">Rp12.500.000</strong></span>
+              <span>Total Biaya: <strong id="bep-bar-cost-text" class="text-slate-700">Rp11.500.000</strong></span>
+            </div>
+
+            <div class="space-y-2">
+              <div>
+                <div class="text-[11px] text-slate-500 mb-1">Pendapatan Kotor</div>
+                <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="bep-rev-bar" class="h-full bg-accent-500 rounded-full transition-all duration-300" style="width: 75%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500 mb-1">Total Biaya (Biaya Tetap + Biaya Variabel)</div>
+                <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="bep-cost-bar" class="h-full bg-brand-800 rounded-full transition-all duration-300" style="width: 68%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="bep-analysis-box" class="bg-brand-50 border border-brand-100 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+            Memuat analisis titik impas...
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. KUIS EVALUASI INTERAKTIF
+       ========================================================= -->
+  <section id="kuis" class="py-16 sm:py-20 lg:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent-600 bg-accent-50 border border-accent-500/20 px-3 py-1 rounded-full mb-3">
+        Uji Pemahaman
+      </span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-900 tracking-tight">
+        Kuis Evaluasi Dasar Ekonomi &amp; Bisnis
+      </h2>
+      <p class="mt-2.5 text-slate-600 text-sm sm:text-base">
+        Jawab 6 pertanyaan pilihan ganda berikut untuk menguji pemahaman konsep Anda. Setiap jawaban dilengkapi penjelasan ringkas.
+      </p>
+    </div>
+
+    <!-- Kotak Utama Kuis -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-card p-6 sm:p-8">
+      <!-- Baris Status Kuis -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+        <div class="text-sm font-semibold text-slate-600">
+          Pertanyaan <span id="quiz-current-num" class="text-brand-900 font-bold">1</span> dari <span id="quiz-total-num" class="font-bold">6</span>
+        </div>
+        <div class="text-sm font-bold text-accent-600">
+          Skor Saat Ini: <span id="quiz-live-score">0</span> / <span id="quiz-max-score">6</span>
+        </div>
+      </div>
+
+      <!-- Kontainer Soal Aktif -->
+      <div id="quiz-question-container" class="space-y-5">
+        <!-- Diisi secara dinamis via JavaScript -->
+      </div>
+
+      <!-- Umpan Balik Penjelasan Jawaban -->
+      <div id="quiz-feedback-box" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed">
+        <!-- Diisi secara dinamis via JavaScript -->
+      </div>
+
+      <!-- Tombol Navigasi Soal -->
+      <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+        <button
+          id="quiz-prev-btn"
+          type="button"
+          onclick="prevQuizQuestion()"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition"
+        >
+          ← Sebelumnya
+        </button>
+
+        <div class="flex items-center gap-3">
+          <button
+            id="quiz-next-btn"
+            type="button"
+            onclick="nextQuizQuestion()"
+            class="px-5 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-display font-bold text-sm transition"
+          >
+            Soal Berikutnya →
+          </button>
+
+          <button
+            id="quiz-finish-btn"
+            type="button"
+            onclick="showQuizSummary()"
+            class="hidden px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-display font-bold text-sm transition"
+          >
+            Lihat Hasil Akhir
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Skor Akhir Kuis -->
+      <div id="quiz-summary-box" class="hidden mt-6 bg-brand-50 border border-brand-100 rounded-2xl p-6 text-center space-y-4">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-900 text-accent-400 font-display font-extrabold text-xl mx-auto">
+          <span id="quiz-final-percent">0%</span>
+        </div>
+        <h3 class="font-display font-bold text-xl text-brand-900">
+          Ringkasan Hasil Evaluasi Anda
+        </h3>
+        <p id="quiz-final-message" class="text-sm text-slate-700 max-w-lg mx-auto leading-relaxed">
+          Pesan hasil evaluasi...
+        </p>
+        <button
+          type="button"
+          onclick="restartQuiz()"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-display font-bold text-sm transition"
+        >
+          <span>Ulangi Kuis</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. GLOSARIUM ISTILAH PENTING & FOOTER PROFESIONAL
+       ========================================================= -->
+  <section id="glosarium" class="py-16 sm:py-20 lg:py-24 bg-slate-100/80 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-700 bg-white border border-slate-200 px-3 py-1 rounded-full mb-3">
+            Kamus Istilah
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-900 tracking-tight">
+            Glosarium Ekonomi &amp; Bisnis
+          </h2>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">
+            Cari atau saring istilah kunci untuk mempercepat pemahaman konsep ekonomi dan pengelolaan bisnis.
+          </p>
+        </div>
+
+        <!-- Kotak Pencarian Istilah -->
+        <div class="w-full lg:w-80 relative">
+          <label for="glossary-search" class="sr-only">Cari istilah ekonomi atau bisnis</label>
+          <input
+            id="glossary-search"
+            type="text"
+            placeholder="Cari istilah (mis. Opportunity Cost, BEP)..."
+            oninput="renderGlossary()"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-accent-500 shadow-sm"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Filter Kategori Glosarium -->
+      <div id="glossary-filters" class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-category="Semua" onclick="setGlossaryCategory('Semua')" class="glossary-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-900 text-white transition">
+          Semua Istilah
+        </button>
+        <button type="button" data-category="Ekonomi" onclick="setGlossaryCategory('Ekonomi')" class="glossary-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          Ekonomi
+        </button>
+        <button type="button" data-category="Bisnis & Strategi" onclick="setGlossaryCategory('Bisnis & Strategi')" class="glossary-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          Bisnis &amp; Strategi
+        </button>
+        <button type="button" data-category="Keuangan" onclick="setGlossaryCategory('Keuangan')" class="glossary-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          Keuangan
+        </button>
+      </div>
+
+      <!-- Grid Daftar Istilah -->
+      <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Diisi dinamis via JavaScript -->
+      </div>
+
+      <div id="glossary-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 mt-4">
+        <p class="text-slate-600 font-medium text-sm">Tidak ditemukan istilah yang cocok dengan kata kunci pencarian Anda.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer Portal "Materi Pembelajaran" -->
+  <footer class="bg-brand-950 text-slate-300 pt-14 pb-10 border-t border-brand-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-accent-500 flex items-center justify-center text-brand-950 font-display font-extrabold">
+              MP
+            </div>
+            <span class="font-display font-extrabold text-lg text-white">Materi Pembelajaran</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            Portal pembelajaran interaktif berbahasa Indonesia yang dirancang untuk membantu pelajar, mahasiswa, dan calon wirausaha memahami dasar-dasar ekonomi dan bisnis secara sistematis dan aplikatif.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Navigasi Cepat</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#beranda" class="hover:text-accent-400 transition">Beranda</a></li>
+            <li><a href="#modul" class="hover:text-accent-400 transition">Modul Materi</a></li>
+            <li><a href="#simulasi" class="hover:text-accent-400 transition">Simulasi Interaktif</a></li>
+            <li><a href="#kuis" class="hover:text-accent-400 transition">Kuis Evaluasi</a></li>
+            <li><a href="#glosarium" class="hover:text-accent-400 transition">Glosarium</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Topik Utama</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li>Biaya Peluang &amp; Kelangkaan</li>
+            <li>Permintaan &amp; Keseimbangan Pasar</li>
+            <li>Nilai Tambah &amp; Model Bisnis</li>
+            <li>Arus Kas &amp; Titik Impas (BEP)</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© <span id="current-year">2026</span> Materi Pembelajaran — Mengenal Dasar-Dasar Ekonomi dan Bisnis.</p>
+        <p>Dirancang untuk pembelajaran interaktif &amp; responsif.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERAKTIF: PROGRES, SIMULASI, KUIS & GLOSARIUM
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DATA & STATE APLIKASI
+    // ---------------------------------------------------------
+    const TOTAL_MODULES = 4;
+    const completedModules = new Set();
+
+    const quizQuestions = [
+      {
+        id: 1,
+        question: "Apa yang dimaksud dengan biaya peluang (opportunity cost) dalam pengambilan keputusan ekonomi?",
+        options: [
+          "Total seluruh pengeluaran uang tunai yang dikeluarkan perusahaan selama satu tahun",
+          "Nilai manfaat terbaik yang dikorbankan karena memilih satu alternatif dibanding alternatif lainnya",
+          "Selisih antara harga jual produk tertinggi dan terendah di pasar",
+          "Biaya penyusutan aset tetap akibat penggunaan jangka panjang"
+        ],
+        correctIndex: 1,
+        explanation: "Biaya peluang adalah nilai terbaik dari alternatif yang tidak jadi dipilih ketika seseorang atau bisnis menentukan suatu pilihan akibat keterbatasan sumber daya."
+      },
+      {
+        id: 2,
+        question: "Berdasarkan hukum permintaan (dengan asumsi ceteris paribus), apa yang umumnya terjadi ketika harga suatu barang turun?",
+        options: [
+          "Jumlah barang yang diminta cenderung meningkat",
+          "Jumlah barang yang diminta langsung menjadi nol",
+          "Kurva permintaan selalu bergeser ke kiri bawah",
+          "Produsen menghentikan seluruh kegiatan produksi"
+        ],
+        correctIndex: 0,
+        explanation: "Dalam hukum permintaan, terdapat hubungan terbalik antara harga dan kuantitas yang diminta: ketika harga turun, barang menjadi lebih terjangkau sehingga jumlah yang diminta cenderung naik."
+      },
+      {
+        id: 3,
+        question: "Kapan kondisi keseimbangan pasar (ekuilibrium) tercapai?",
+        options: [
+          "Ketika pemerintah menetapkan batas harga tertinggi secara permanen",
+          "Ketika jumlah barang yang diminta sama dengan jumlah barang yang ditawarkan pada tingkat harga tertentu",
+          "Ketika seluruh produsen mengalami kerugian operasional",
+          "Ketika permintaan jauh melampaui kapasitas produksi nasional"
+        ],
+        correctIndex: 1,
+        explanation: "Keseimbangan pasar tercapai pada titik temu antara kurva permintaan dan penawaran, di mana kuantitas yang ingin dibeli konsumen sama dengan kuantitas yang ditawarkan penjual."
+      },
+      {
+        id: 4,
+        question: "Manakah contoh paling tepat dari penciptaan nilai tambah (value added) dalam sebuah bisnis?",
+        options: [
+          "Menyimpan beras di gudang tanpa perubahan kualitas maupun kemasan",
+          "Mengolah singkong lokal menjadi keripik higienis dengan merek, kemasan menarik, dan distribusi yang jelas",
+          "Menjual aset kantor bekas di bawah nilai bukunya untuk menutup utang",
+          "Mengurangi porsi produk secara diam-diam tanpa pemberitahuan"
+        ],
+        correctIndex: 1,
+        explanation: "Nilai tambah terjadi ketika bahan baku atau input diproses menjadi produk/layanan yang lebih bermanfaat, berkualitas, atau sesuai kebutuhan pelanggan sehingga memiliki nilai jual lebih tinggi."
+      },
+      {
+        id: 5,
+        question: "Mengapa pemahaman tentang arus kas (cash flow) sangat penting bagi kelangsungan usaha?",
+        options: [
+          "Karena arus kas memastikan ketersediaan uang tunai untuk membayar kewajiban jangka pendek seperti gaji dan pemasok",
+          "Karena arus kas menghapus kebutuhan pencatatan biaya tetap",
+          "Karena arus kas menjamin penjualan selalu meningkat setiap hari",
+          "Karena arus kas menggantikan fungsi penetapan harga produk"
+        ],
+        correctIndex: 0,
+        explanation: "Usaha bisa terlihat memiliki laba akuntansi tetapi tetap terhambat jika kas masuk terlambat sementara kas keluar untuk operasional terus berjalan. Arus kas menjaga likuiditas harian."
+      },
+      {
+        id: 6,
+        question: "Jika biaya tetap bulanan Rp3.000.000, biaya variabel Rp15.000/unit, dan harga jual Rp25.000/unit, berapa unit titik impas (BEP) yang harus terjual?",
+        options: [
+          "120 unit",
+          "200 unit",
+          "300 unit",
+          "450 unit"
+        ],
+        correctIndex: 2,
+        explanation: "Margin kontribusi per unit = Rp25.000 − Rp15.000 = Rp10.000. Titik impas (BEP unit) = Biaya Tetap / Margin Kontribusi = Rp3.000.000 / Rp10.000 = 300 unit."
+      }
+    ];
+
+    const glossaryData = [
+      {
+        term: "Opportunity Cost (Biaya Peluang)",
+        category: "Ekonomi",
+        definition: "Nilai terbaik yang harus dilepaskan ketika seseorang atau perusahaan memilih satu opsi di antara beberapa alternatif yang tersedia."
+      },
+      {
+        term: "Kelangkaan (Scarcity)",
+        category: "Ekonomi",
+        definition: "Ketidakseimbangan antara kebutuhan dan keinginan manusia yang tidak terbatas dengan ketersediaan sumber daya yang terbatas."
+      },
+      {
+        term: "Keseimbangan Pasar (Equilibrium)",
+        category: "Ekonomi",
+        definition: "Keadaan pasar ketika jumlah permintaan konsumen setara dengan jumlah penawaran produsen pada tingkat harga tertentu."
+      },
+      {
+        term: "Elastisitas",
+        category: "Ekonomi",
+        definition: "Ukuran tingkat kepekaan perubahan jumlah yang diminta atau ditawarkan terhadap perubahan faktor penentunya, seperti harga atau pendapatan."
+      },
+      {
+        term: "Inflasi",
+        category: "Ekonomi",
+        definition: "Kecenderungan kenaikan harga barang dan jasa secara umum dan terus-menerus dalam suatu perekonomian, yang menurunkan daya beli uang."
+      },
+      {
+        term: "Value Proposition (Proposisi Nilai)",
+        category: "Bisnis & Strategi",
+        definition: "Janji nilai utama yang diberikan sebuah bisnis kepada pelanggan—mengapa pelanggan memilih produk atau jasa tersebut dibanding pesaing."
+      },
+      {
+        term: "Model Bisnis",
+        category: "Bisnis & Strategi",
+        definition: "Rancangan logis tentang bagaimana sebuah organisasi menciptakan, menghantarkan, dan memperoleh nilai (pendapatan) secara berkelanjutan."
+      },
+      {
+        term: "Break-Even Point (Titik Impas)",
+        category: "Keuangan",
+        definition: "Volume penjualan atau nilai omzet di mana total pendapatan tepat sama dengan total biaya (biaya tetap + biaya variabel), sehingga laba maupun rugi bernilai nol."
+      },
+      {
+        term: "Arus Kas (Cash Flow)",
+        category: "Keuangan",
+        definition: "Aliran masuk dan keluar uang tunai serta setara kas dalam suatu usaha selama periode waktu tertentu."
+      },
+      {
+        term: "Margin Kontribusi",
+        category: "Keuangan",
+        definition: "Selisih antara harga jual per unit dan biaya variabel per unit yang berkontribusi menutupi biaya tetap dan menghasilkan laba."
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    const userAnswers = Array(quizQuestions.length).fill(null);
+    let quizFinished = false;
+    let activeGlossaryCategory = "Semua";
+
+    // Helper format Rupiah Indonesia
+    function formatRupiah(amount) {
+      const sign = amount < 0 ? "-" : "";
+      const absVal = Math.abs(Math.round(amount));
+      return sign + "Rp" + absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    // ---------------------------------------------------------
+    // 2. NAVIGASI MOBILE & INDIKATOR PROGRES
+    // ---------------------------------------------------------
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIconOpen = document.getElementById("menu-icon-open");
+    const menuIconClose = document.getElementById("menu-icon-close");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden", !isHidden);
+      menuIconOpen.classList.toggle("hidden", isHidden);
+      menuIconClose.classList.toggle("hidden", !isHidden);
+      mobileMenuBtn.setAttribute("aria-expanded", String(isHidden));
+    });
+
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuIconOpen.classList.remove("hidden");
+        menuIconClose.classList.add("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    function toggleModuleComplete(moduleId) {
+      if (completedModules.has(moduleId)) {
+        completedModules.delete(moduleId);
+      } else {
+        completedModules.add(moduleId);
+      }
+      updateModuleUI(moduleId);
+      updateGlobalProgress();
+    }
+
+    function updateModuleUI(moduleId) {
+      const isDone = completedModules.has(moduleId);
+      const badge = document.getElementById(`module-badge-${moduleId}`);
+      const card = document.getElementById(`module-card-${moduleId}`);
+      const btn = card.querySelector(".module-toggle-btn");
+
+      if (isDone) {
+        badge.textContent = "Selesai Dibaca";
+        badge.className = "text-xs font-bold text-accent-600 bg-accent-50 border border-accent-500/20 px-2.5 py-1 rounded-full";
+        card.classList.add("ring-2", "ring-accent-500/40");
+        btn.innerHTML = `
+          <svg class="w-4 h-4 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Selesai Dibaca (Klik untuk Batal)</span>
+        `;
+        btn.className = "module-toggle-btn w-full py-2.5 px-4 rounded-xl font-semibold text-sm border transition-all duration-200 flex items-center justify-center gap-2 bg-accent-600 text-white border-accent-600 hover:bg-accent-500";
+      } else {
+        badge.textContent = "Belum Selesai";
+        badge.className = "text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full";
+        card.classList.remove("ring-2", "ring-accent-500/40");
+        btn.innerHTML = `<span>Tandai Selesai Dibaca</span>`;
+        btn.className = "module-toggle-btn w-full py-2.5 px-4 rounded-xl font-semibold text-sm border transition-all duration-200 flex items-center justify-center gap-2 bg-brand-900 text-white border-brand-900 hover:bg-brand-800";
+      }
+    }
+
+    function updateGlobalProgress() {
+      const doneCount = completedModules.size;
+      const pct = Math.round((doneCount / TOTAL_MODULES) * 100);
+
+      document.getElementById("header-module-progress").textContent = `${doneCount}/${TOTAL_MODULES} Selesai`;
+      document.getElementById("module-percent-text").textContent = `${pct}%`;
+      document.getElementById("module-progress-bar").style.width = `${pct}%`;
+      document.getElementById("module-status-caption").textContent = `${doneCount} dari ${TOTAL_MODULES} modul telah diselesaikan`;
+
+      const answeredCount = userAnswers.filter((ans) => ans !== null).length;
+      const correctCount = userAnswers.reduce((acc, ans, idx) => {
+        return acc + (ans === quizQuestions[idx].correctIndex ? 1 : 0);
+      }, 0);
+
+      const headerScoreEl = document.getElementById("header-quiz-score");
+      if (answeredCount === 0) {
+        headerScoreEl.textContent = "Belum Diuji";
+      } else {
+        headerScoreEl.textContent = `${correctCount}/${quizQuestions.length}`;
+      }
+      document.getElementById("quiz-live-score").textContent = String(correctCount);
+    }
+
+    // ---------------------------------------------------------
+    // 3. SIMULASI INTERAKTIF: SUPPLY-DEMAND & TITIK IMPAS (BEP)
+    // ---------------------------------------------------------
+    function switchSimTab(tabName) {
+      const tabSD = document.getElementById("tab-supply-demand");
+      const tabBEP = document.getElementById("tab-bep");
+      const panelSD = document.getElementById("panel-supply-demand");
+      const panelBEP = document.getElementById("panel-bep");
+
+      if (tabName === "supply-demand") {
+        tabSD.className = "px-5 py-2.5 rounded-xl font-display font-bold text-sm transition-all bg-brand-900 text-white shadow-sm";
+        tabSD.setAttribute("aria-selected", "true");
+        tabBEP.className = "px-5 py-2.5 rounded-xl font-display font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200";
+        tabBEP.setAttribute("aria-selected", "false");
+        panelSD.classList.remove("hidden");
+        panelBEP.classList.add("hidden");
+      } else {
+        tabBEP.className = "px-5 py-2.5 rounded-xl font-display font-bold text-sm transition-all bg-brand-900 text-white shadow-sm";
+        tabBEP.setAttribute("aria-selected", "true");
+        tabSD.className = "px-5 py-2.5 rounded-xl font-display font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200";
+        tabSD.setAttribute("aria-selected", "false");
+        panelBEP.classList.remove("hidden");
+        panelSD.classList.add("hidden");
+      }
+    }
+
+    function updateSupplyDemandSim() {
+      const price = Number(document.getElementById("slider-price").value);
+      const demandIdx = Number(document.getElementById("slider-demand").value);
+      const supplyIdx = Number(document.getElementById("slider-supply").value);
+
+      document.getElementById("val-price").textContent = formatRupiah(price);
+      document.getElementById("val-demand").textContent = `${demandIdx}%`;
+      document.getElementById("val-supply").textContent = `${supplyIdx}%`;
+
+      // Rumus sederhana berbasis harga referensi Rp25.000 dan basis 120 unit
+      const priceRatio = (price - 10000) / (50000 - 10000); // 0 sampai 1
+      const qd = Math.max(10, Math.round((200 - priceRatio * 140) * (demandIdx / 100)));
+      const qs = Math.max(10, Math.round((40 + priceRatio * 150) * (supplyIdx / 100)));
+      const diff = qs - qd; // positif = surplus penawaran, negatif = defisit / kelebihan permintaan
+
+      document.getElementById("sd-out-qd").textContent = `${qd} unit`;
+      document.getElementById("sd-out-qs").textContent = `${qs} unit`;
+
+      const gapEl = document.getElementById("sd-out-gap");
+      const badgeEl = document.getElementById("sd-market-badge");
+      const analysisEl = document.getElementById("sd-analysis-box");
+
+      if (Math.abs(diff) <= 8) {
+        gapEl.textContent = `${diff >= 0 ? "+" : ""}${diff} unit (Seimbang)`;
+        gapEl.className = "font-display font-extrabold text-xl text-accent-600 mt-0.5";
+        badgeEl.textContent = "Keseimbangan Pasar";
+        badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-accent-50 text-accent-600 border border-accent-500/20";
+        analysisEl.innerHTML = `<strong>Analisis Pasar:</strong> Pada harga <strong>${formatRupiah(price)}</strong>, jumlah permintaan (<strong>${qd} unit</strong>) dan penawaran (<strong>${qs} unit</strong>) berada pada kondisi yang relatif seimbang. Transaksi berjalan efisien tanpa tekanan lonjakan harga atau penumpukan stok yang berlebihan.`;
+      } else if (diff > 8) {
+        gapEl.textContent = `+${diff} unit (Surplus)`;
+        gapEl.className = "font-display font-extrabold text-xl text-amber-600 mt-0.5";
+        badgeEl.textContent = "Surplus Penawaran";
+        badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-300";
+        analysisEl.innerHTML = `<strong>Analisis Pasar (Surplus):</strong> Penawaran (<strong>${qs} unit</strong>) melebihi permintaan (<strong>${qd} unit</strong>) sebesar <strong>${diff} unit</strong> pada harga ${formatRupiah(price)}. Penjual cenderung menawarkan promo, diskon, atau menurunkan harga agar stok tidak menumpuk.`;
+      } else {
+        gapEl.textContent = `${diff} unit (Defisit)`;
+        gapEl.className = "font-display font-extrabold text-xl text-rose-600 mt-0.5";
+        badgeEl.textContent = "Kelebihan Permintaan";
+        badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-300";
+        analysisEl.innerHTML = `<strong>Analisis Pasar (Defisit / Shortage):</strong> Permintaan (<strong>${qd} unit</strong>) melampaui penawaran (<strong>${qs} unit</strong>) sebanyak <strong>${Math.abs(diff)} unit</strong> pada harga ${formatRupiah(price)}. Kelangkaan pasokan relatif berpotensi mendorong kenaikan harga atau perlunya peningkatan kapasitas produksi.`;
+      }
+
+      // Perbarui posisi garis harga dan titik pada SVG
+      const yPos = 180 - priceRatio * 140; // antara 40 (atas) dan 180 (bawah)
+      const qdNorm = Math.min(1, Math.max(0, (qd - 10) / 260));
+      const qsNorm = Math.min(1, Math.max(0, (qs - 10) / 260));
+
+      const xQd = 95 + qdNorm * 335;
+      const xQs = 95 + qsNorm * 335;
+
+      // Geser kurva demand & supply sesuai indeks pergeseran
+      const dShift = (demandIdx - 100) * 0.45;
+      const sShift = (supplyIdx - 100) * 0.45;
+
+      const dLine = document.getElementById("sd-demand-line");
+      dLine.setAttribute("x1", String(Math.max(75, 95 + dShift)));
+      dLine.setAttribute("x2", String(Math.min(475, 430 + dShift)));
+
+      const sLine = document.getElementById("sd-supply-line");
+      sLine.setAttribute("x1", String(Math.max(75, 95 + sShift)));
+      sLine.setAttribute("x2", String(Math.min(475, 430 + sShift)));
+
+      const pLine = document.getElementById("sd-price-line");
+      pLine.setAttribute("y1", String(yPos));
+      pLine.setAttribute("y2", String(yPos));
+
+      const pTag = document.getElementById("sd-price-tag");
+      pTag.setAttribute("y", String(yPos - 6));
+      pTag.textContent = `P: ${formatRupiah(price)}`;
+
+      const dotQd = document.getElementById("sd-dot-qd");
+      dotQd.setAttribute("cx", String(xQd));
+      dotQd.setAttribute("cy", String(yPos));
+
+      const dotQs = document.getElementById("sd-dot-qs");
+      dotQs.setAttribute("cx", String(xQs));
+      dotQs.setAttribute("cy", String(yPos));
+    }
+
+    function resetSupplyDemandSim() {
+      document.getElementById("slider-price").value = "25000";
+      document.getElementById("slider-demand").value = "100";
+      document.getElementById("slider-supply").value = "100";
+      updateSupplyDemandSim();
+    }
+
+    function updateBepSim() {
+      const fc = Number(document.getElementById("slider-fc").value);
+      const vc = Number(document.getElementById("slider-vc").value);
+      const price = Number(document.getElementById("slider-bep-price").value);
+      const units = Number(document.getElementById("slider-units").value);
+
+      document.getElementById("val-fc").textContent = formatRupiah(fc);
+      document.getElementById("val-vc").textContent = formatRupiah(vc);
+      document.getElementById("val-bep-price").textContent = formatRupiah(price);
+      document.getElementById("val-units").textContent = `${units} unit`;
+
+      const cmPerUnit = price - vc;
+      const revenue = price * units;
+      const totalCost = fc + vc * units;
+      const profit = revenue - totalCost;
+
+      const bepUnitsEl = document.getElementById("bep-out-units");
+      const bepRupiahEl = document.getElementById("bep-out-rupiah");
+      const profitEl = document.getElementById("bep-out-profit");
+      const marginEl = document.getElementById("bep-out-margin");
+      const badgeEl = document.getElementById("bep-status-badge");
+      const analysisEl = document.getElementById("bep-analysis-box");
+
+      marginEl.textContent = `Margin kontribusi: ${formatRupiah(cmPerUnit)}/unit`;
+
+      if (cmPerUnit <= 0) {
+        bepUnitsEl.textContent = "Tidak Tercapai";
+        bepRupiahEl.textContent = "Harga jual ≤ biaya variabel per unit";
+        profitEl.textContent = formatRupiah(profit);
+        profitEl.className = "font-display font-extrabold text-2xl text-rose-600 mt-1";
+        badgeEl.textContent = "Margin Negatif";
+        badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-300";
+        analysisEl.innerHTML = `<strong>Peringatan Struktur Biaya:</strong> Harga jual (<strong>${formatRupiah(price)}</strong>) belum menutupi biaya variabel per unit (<strong>${formatRupiah(vc)}</strong>). Setiap unit terjual justru menambah kerugian. Naikkan harga jual atau tekan biaya variabel.`;
+      } else {
+        const bepUnits = Math.ceil(fc / cmPerUnit);
+        const bepRupiah = bepUnits * price;
+        bepUnitsEl.textContent = `${bepUnits} unit`;
+        bepRupiahEl.textContent = `Setara omzet ${formatRupiah(bepRupiah)}`;
+
+        if (profit >= 0) {
+          profitEl.textContent = `+${formatRupiah(profit)}`;
+          profitEl.className = "font-display font-extrabold text-2xl text-accent-600 mt-1";
+          badgeEl.textContent = units === bepUnits ? "Titik Impas (BEP)" : "Untung Bersih";
+          badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-accent-50 text-accent-600 border border-accent-500/20";
+          analysisEl.innerHTML = `<strong>Analisis Usaha (Positif):</strong> Target penjualan <strong>${units} unit</strong> berada di atas atau pada batas titik impas (<strong>${bepUnits} unit</strong>). Usaha menghasilkan proyeksi laba bersih <strong>${formatRupiah(profit)}</strong> per bulan.`;
+        } else {
+          profitEl.textContent = formatRupiah(profit);
+          profitEl.className = "font-display font-extrabold text-2xl text-rose-600 mt-1";
+          badgeEl.textContent = "Di Bawah Titik Impas";
+          badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-300";
+          const shortage = bepUnits - units;
+          analysisEl.innerHTML = `<strong>Analisis Usaha (Rugi):</strong> Target <strong>${units} unit</strong> masih kurang <strong>${shortage} unit</strong> untuk mencapai titik impas (<strong>${bepUnits} unit</strong>). Diperlukan tambahan penjualan atau efisiensi biaya tetap agar mencapai profitabilitas.`;
+        }
+      }
+
+      document.getElementById("bep-bar-rev-text").textContent = formatRupiah(revenue);
+      document.getElementById("bep-bar-cost-text").textContent = formatRupiah(totalCost);
+
+      const maxScale = Math.max(revenue, totalCost, 1000000);
+      document.getElementById("bep-rev-bar").style.width = `${Math.min(100, Math.round((revenue / maxScale) * 100))}%`;
+      document.getElementById("bep-cost-bar").style.width = `${Math.min(100, Math.round((totalCost / maxScale) * 100))}%`;
+    }
+
+    // ---------------------------------------------------------
+    // 4. KUIS EVALUASI INTERAKTIF
+    // ---------------------------------------------------------
+    function renderQuizQuestion() {
+      const q = quizQuestions[currentQuizIndex];
+      const selectedIdx = userAnswers[currentQuizIndex];
+
+      document.getElementById("quiz-current-num").textContent = String(currentQuizIndex + 1);
+      document.getElementById("quiz-total-num").textContent = String(quizQuestions.length);
+      document.getElementById("quiz-max-score").textContent = String(quizQuestions.length);
+
+      const container = document.getElementById("quiz-question-container");
+      const optionLetters = ["A", "B", "C", "D"];
+
+      container.innerHTML = `
+        <h3 class="font-display font-bold text-lg sm:text-xl text-brand-900 leading-snug">
+          ${q.question}
+        </h3>
+        <div class="space-y-3" role="radiogroup" aria-label="Pilihan jawaban">
+          ${q.options.map((optText, idx) => {
+            let btnClass = "w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3.5 text-sm sm:text-base ";
+            if (selectedIdx === null) {
+              btnClass += "bg-slate-50/70 border-slate-200 hover:border-brand-700 hover:bg-brand-50/50 text-slate-800";
+            } else if (idx === q.correctIndex) {
+              btnClass += "bg-accent-50 border-accent-500 text-brand-950 font-semibold";
+            } else if (idx === selectedIdx && selectedIdx !== q.correctIndex) {
+              btnClass += "bg-rose-50 border-rose-400 text-rose-900";
+            } else {
+              btnClass += "bg-slate-50/40 border-slate-200/70 text-slate-500";
+            }
+
+            return `
+              <button
+                type="button"
+                onclick="selectQuizOption(${idx})"
+                class="${btnClass}"
+              >
+                <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-display font-bold text-xs shrink-0 text-brand-900">
+                  ${optionLetters[idx]}
+                </span>
+                <span class="leading-relaxed">${optText}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      // Umpan balik per soal jika sudah dijawab
+      const feedbackBox = document.getElementById("quiz-feedback-box");
+      if (selectedIdx !== null) {
+        const isCorrect = selectedIdx === q.correctIndex;
+        feedbackBox.classList.remove("hidden");
+        feedbackBox.className = isCorrect
+          ? "mt-5 p-4 rounded-xl border bg-accent-50 border-accent-500/40 text-slate-800 text-sm leading-relaxed"
+          : "mt-5 p-4 rounded-xl border bg-amber-50 border-amber-300 text-slate-800 text-sm leading-relaxed";
+
+        feedbackBox.innerHTML = `
+          <div class="font-display font-bold ${isCorrect ? "text-accent-600" : "text-amber-800"} mb-1">
+            ${isCorrect ? "✓ Jawaban Tepat!" : "✕ Belum Tepat — Simak Penjelasannya:"}
+          </div>
+          <p>${q.explanation}</p>
+        `;
+      } else {
+        feedbackBox.classList.add("hidden");
+        feedbackBox.innerHTML = "";
+      }
+
+      // Status tombol Prev / Next / Selesai
+      document.getElementById("quiz-prev-btn").disabled = currentQuizIndex === 0;
+      const isLast = currentQuizIndex === quizQuestions.length - 1;
+      document.getElementById("quiz-next-btn").classList.toggle("hidden", isLast);
+      document.getElementById("quiz-finish-btn").classList.toggle("hidden", !isLast);
+    }
+
+    function selectQuizOption(optionIdx) {
+      userAnswers[currentQuizIndex] = optionIdx;
+      updateGlobalProgress();
+      renderQuizQuestion();
+    }
+
+    function prevQuizQuestion() {
+      if (currentQuizIndex > 0) {
+        currentQuizIndex -= 1;
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        currentQuizIndex += 1;
+        renderQuizQuestion();
+      }
+    }
+
+    function showQuizSummary() {
+      quizFinished = true;
+      const correctCount = userAnswers.reduce((acc, ans, idx) => {
+        return acc + (ans === quizQuestions[idx].correctIndex ? 1 : 0);
+      }, 0);
+      const answeredCount = userAnswers.filter((ans) => ans !== null).length;
+      const pct = Math.round((correctCount / quizQuestions.length) * 100);
+
+      const summaryBox = document.getElementById("quiz-summary-box");
+      summaryBox.classList.remove("hidden");
+      document.getElementById("quiz-final-percent").textContent = `${pct}%`;
+
+      let msg = `Anda menjawab benar ${correctCount} dari ${quizQuestions.length} soal (${answeredCount} soal terjawab). `;
+      if (pct >= 80) {
+        msg += "Pemahaman Anda terhadap dasar-dasar ekonomi dan bisnis sudah sangat kuat!";
+      } else if (pct >= 50) {
+        msg += "Pemahaman Anda sudah cukup baik. Tinjau kembali modul dan penjelasan soal yang terlewat untuk hasil maksimal.";
+      } else {
+        msg += "Mari ulas kembali modul materi dan coba simulasi pasar sebelum mengulang kuis.";
+      }
+
+      document.getElementById("quiz-final-message").textContent = msg;
+      summaryBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function restartQuiz() {
+      quizFinished = false;
+      currentQuizIndex = 0;
+      for (let i = 0; i < userAnswers.length; i += 1) {
+        userAnswers[i] = null;
+      }
+      document.getElementById("quiz-summary-box").classList.add("hidden");
+      updateGlobalProgress();
+      renderQuizQuestion();
+    }
+
+    // ---------------------------------------------------------
+    // 5. GLOSARIUM PENCARIAN & FILTER KATEGORI
+    // ---------------------------------------------------------
+    function setGlossaryCategory(category) {
+      activeGlossaryCategory = category;
+      document.querySelectorAll(".glossary-filter-btn").forEach((btn) => {
+        const isActive = btn.getAttribute("data-category") === category;
+        btn.className = isActive
+          ? "glossary-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-900 text-white transition"
+          : "glossary-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
+      });
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      const keyword = document.getElementById("glossary-search").value.trim().toLowerCase();
+      const grid = document.getElementById("glossary-grid");
+      const emptyBox = document.getElementById("glossary-empty");
+
+      const filtered = glossaryData.filter((item) => {
+        const matchesCategory = activeGlossaryCategory === "Semua" || item.category === activeGlossaryCategory;
+        const matchesKeyword =
+          keyword === "" ||
+          item.term.toLowerCase().includes(keyword) ||
+          item.definition.toLowerCase().includes(keyword) ||
+          item.category.toLowerCase().includes(keyword);
+        return matchesCategory && matchesKeyword;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      grid.innerHTML = filtered.map((item) => `
+        <article class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-card hover:shadow-soft transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-2.5 py-0.5 rounded-full mb-2.5">
+              ${item.category}
+            </span>
+            <h3 class="font-display font-bold text-base sm:text-lg text-brand-900 mb-2">
+              ${item.term}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ${item.definition}
+            </p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 6. INISIALISASI SAAT HALAMAN DIMUAT
+    // ---------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = String(new Date().getFullYear());
+      updateGlobalProgress();
+      updateSupplyDemandSim();
+      updateBepSim();
+      renderQuizQuestion();
+      renderGlossary();
+    });
+  </script>
+</body>
+</html>
